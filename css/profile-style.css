@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ffedd5 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #475569;
+}
+
+/* ОБЁРТКА НА ВСЮ СТРАНИЦУ */
+.profile-page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.btn-back {
+    display: inline-block;
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 30px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.btn-back:hover {
+    color: #fb923c;
+    transform: translateX(-5px);
+}
+
+.loading {
+    text-align: center;
+    padding: 60px;
+    font-size: 1.2em;
+    color: #fb923c;
+    font-weight: 600;
+}
+
+/* ДВУХКОЛОНОЧНАЯ СЕТКА */
+.profile-grid {
+    display: grid !important;
+    grid-template-columns: 350px 1fr !important;
+    gap: 30px !important;
+}
+
+/* ЛЕВАЯ КОЛОНКА - ПРОФИЛЬ */
+.profile-column {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.profile-header {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+}
+
+.avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5em;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+.profile-header h1 {
+    font-size: 1.5em;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.profile-email-text {
+    color: #64748b;
+    font-size: 0.95em;
+    margin-bottom: 8px;
+}
+
+.registration-date {
+    color: #94a3b8;
+    font-size: 0.85em;
+}
+
+/* СООБЩЕНИЯ */
+.message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s;
+    display: none;
+    font-size: 0.9em;
+}
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* КНОПКИ ПРОФИЛЯ */
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #fb923c;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #f97316;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-danger {
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.85em;
+    padding: 10px;
+}
+
+.btn-danger:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* ПРАВАЯ КОЛОНКА - ИСТОРИЯ ТЕСТОВ */
+.history-column {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.history-column h2 {
+    color: #1e293b;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+.test-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.test-history-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.test-history-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.test-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.test-history-header h4 {
+    color: #1e293b;
+    font-size: 1.1em;
+    margin: 0;
+    flex: 1;
+}
+
+.btn-delete-result {
+    background: transparent;
+    border: none;
+    font-size: 1.3em;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-delete-result:hover {
+    background: #fee2e2;
+}
+
+.test-history-description {
+    color: #64748b;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.test-history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 0.75em;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.stat-value.score-good {
+    color: #22c55e;
+}
+
+.stat-value.score-medium {
+    color: #f59e0b;
+}
+
+.stat-value.score-bad {
+    color: #ef4444;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+    padding: 40px 20px;
+}
+
+/* ПРАВАЯ КОЛОНКА - ПРОФИЛЬ */
+.profile-column {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    position: sticky;
+    top: 20px;
+}
+
+.profile-header {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 25px;
+}
+
+.avatar-placeholder {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, #fb923c, #f97316);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5em;
+    color: white;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+.profile-header h1 {
+    font-size: 1.5em;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.profile-email-text {
+    color: #64748b;
+    font-size: 0.95em;
+    margin-bottom: 8px;
+}
+
+.registration-date {
+    color: #94a3b8;
+    font-size: 0.85em;
+}
+
+/* СООБЩЕНИЯ */
+.message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s;
+    display: none;
+    font-size: 0.9em;
+}
+
+.message.show {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.message.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* КНОПКИ ПРОФИЛЯ */
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #fb923c;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #f97316;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(251, 146, 60, 0.3);
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+.btn-danger {
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.85em;
+    padding: 10px;
+}
+
+.btn-danger:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h2 {
+    color: #1e293b;
+    font-size: 1.3em;
+    margin: 0;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-body p {
+    color: #64748b;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin: 0;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #fb923c;
+}
+
+.modal-footer {
+    padding: 20px 25px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-modal {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9em;
+}
+
+.btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+.btn-confirm {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-confirm:hover {
+    background: #dc2626;
+}
+
+/* АДАПТИВ */
+@media (max-width: 900px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile-column {
+        position: static;
+        order: -1; /* Профиль сверху на мобильных */
+    }
+    
+    .test-history-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
+    
+    .history-column,
+    .profile-column {
+        padding: 20px;
+    }
+    
+    .profile-header h1 {
+        font-size: 1.3em;
+    }
+    
+    .avatar-placeholder {
+        width: 70px;
+        height: 70px;
+        font-size: 2em;
+    }
+}

@@ -1,0 +1,382 @@
+/* * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #667eea;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5em;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2em;
+    color: #667eea;
+}
+
+.error {
+    background: #ff4444;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.tests-list {
+    display: grid;
+    gap: 20px;
+}
+
+.test-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 5px solid #667eea;
+}
+
+.test-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+.test-card h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.test-card p {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.test-meta {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 0.9em;
+    color: #888;
+}
+
+.test-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.status-active {
+    background: #28a745;
+    color: white;
+}
+
+.status-inactive {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-start {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.btn-start:hover {
+    background: #5568d3;
+}
+
+.btn-start:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+} */
+ /*.btn-start сбросы: обнуляем отступы и настраиваем расчет размеров*/
+
+
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    /* Применяем Montserrat ко всей странице */
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #ffedd5 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #475569;
+    /* Делает шрифт более плавным и четким в браузерах */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Основной белый блок страницы */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9); /* Слегка прозрачный белый */
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05); /* Едва заметная тень */
+    padding: 40px;
+    border: 1px solid white;
+}
+
+/* Шапка с заголовком */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-weight: 700; /* Самый жирный для главного заголовка */
+    color: #1e293b;
+    font-size: 2.2em;
+    letter-spacing: -1px; /* Сдвигаем буквы чуть плотнее, так Montserrat выглядит еще круче */
+}
+
+/* Список тестов: теперь это сетка, которая подстраивается под экран */
+.tests-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Карточка отдельного теста */
+.test-card {
+    background: #ffffff;
+    border-radius: 11px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Анимация при наведении: карточка чуть "всплывает" */
+.test-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(60, 130, 251, 0.15); /* Персиковая тень */
+    border-color: #4892af;
+}
+
+.test-card h2 {
+    font-weight: 700;
+    font-size: 1.3em;
+    color: #1e293b;
+}
+
+.test-card p {
+    font-weight: 400; /* Обычный вес для описания */
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* Мета-данные (иконки, время и т.д.) */
+.test-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.85em;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+/* Кнопка запуска */
+.btn-start {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; /* Жирный текст на кнопке */
+    text-transform: uppercase; /* Можно попробовать капс для стиля */
+    letter-spacing: 0.5px;
+    background: #fb923c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.btn-start:hover {
+    background: #f97316; /* Чуть темнее при наведении */
+}
+
+/* Статусы */
+.status-badge {
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Состояния загрузки и ошибок */
+.loading {
+    color: #fb923c;
+    font-style: italic;
+}
+
+.error {
+    background: #fef2f2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #fee2e2;
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        border-radius: 0; /* На мобилках лучше без скругления по краям экрана */
+    }
+    
+    .tests-list {
+        grid-template-columns: 1fr;
+    }
+} 
+
+.search-box {
+    margin-bottom: 30px;
+}
+
+#test-search {
+    width: 100%;
+    padding: 15px 20px;
+    font-family: 'Montserrat', sans-serif; /* Наш любимый шрифт */
+    font-size: 1rem;
+    border: 2px solid #8f9ba3; /* Нежно-голубая граница */
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    color: #475569;
+}
+
+#test-search:focus {
+    border-color: #fb923c; /* При клике граница становится персиковой */
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.1);
+}
+
+/* Красивый цвет для текста-подсказки */
+#test-search::placeholder {
+    color: #94a3b8;
+}
+.highlight {
+    background-color: #ffedd5; /* Нежно-персиковый */
+    color: #f97316;           /* Оранжевый текст */
+    padding: 0 2px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* Контейнер для выравнивания по правой стороне */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Неяркая, небольшая кнопка входа */
+.btn-auth-secondary {
+    display: inline-block;
+    padding: 8px 16px; /* Уменьшенные отступы */
+    background: transparent; /* Прозрачный фон */
+    color: #94a3b8; /* Спокойный серо-голубой цвет из вашего стиля */
+    border: 1px solid #cbd5e1; /* Тонкая рамка */
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    font-size: 12px; /* Уменьшенный размер шрифта */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn-auth-secondary:hover {
+    color: #fb923c; /* Персиковый цвет только при наведении */
+    border-color: #fb923c;
+    background: rgba(251, 146, 60, 0.05); /* Легкий оттенок при наведении */
+}
+
+/* Адаптив: на мобильных устройствах оставляем выравнивание */
+@media (max-width: 600px) {
+    .header-top {
+        flex-direction: row; /* Сохраняем в одну линию */
+        font-size: 0.8em;
+    }
+    
+    h1 { font-size: 1.5em; }
+}
+.test-description {
+    margin-bottom: 20px; /* Это создаст пустое пространство вместо даты */
+    color: #64748b;
+    line-height: 1.5;
+}

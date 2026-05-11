@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прохождение теста</title>
+    <link rel="stylesheet" href="../css/test-style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="btn-back" onclick="goBack()">← Вернуться к списку тестов</button>
+            <div id="test-header">
+                <h1 id="test-title">Загрузка...</h1>
+                <p id="test-description"></p>
+                <div id="test-meta" class="test-meta"></div>
+            </div>
+        </header>
+        
+        <main>
+            <div id="loading" class="loading">Загрузка вопросов...</div>
+            <div id="error" class="error" style="display: none;"></div>
+            
+            
+            <div id="questions-container" class="questions-list">
+                <!-- Вопросы будут загружены через JavaScript -->
+            </div>
+            
+            <div class="submit-section" id="submit-section" style="display: none;">
+                <button class="btn-submit" onclick="submitTest()">Завершить тест</button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Модальное окно с результатами -->
+    <div id="resultModal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2>Результаты теста</h2>
+            <div id="resultContent" class="result-content">
+                <!-- Результаты будут здесь -->
+            </div>
+            <button class="btn-back-to-list" onclick="goBack()">Вернуться к списку тестов</button>
+        </div>
+    </div>
+    
+    <script src="../scripts/test.js"></script>
+</body>
+</html>

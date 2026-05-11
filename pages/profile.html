@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/profile-style.css">
+    <script src="../scripts/checkAuth.js"></script>
+</head>
+<body>
+    <div class="profile-page-wrapper">
+        <a href="tests.html" class="btn-back">← На главную</a>
+
+        <div id="loading" class="loading">Загрузка...</div>
+        
+        <div id="profileContent" class="profile-grid" style="display: none;">
+            <!-- ЛЕВАЯ КОЛОНКА - ПРОФИЛЬ -->
+            <div class="profile-column">
+                <div class="profile-header">
+                    <h1 id="profileUsername">Имя пользователя</h1>
+                    <p id="profileEmail" class="profile-email-text">email@example.com</p>
+                    <p class="registration-date">Регистрация: <span id="profileDate"></span></p>
+                </div>
+
+                <div id="message" class="message"></div>
+
+                <div class="profile-actions">
+                    <button class="btn btn-primary" onclick="window.location.href='tests.html'">
+                        Перейти к тестам
+                    </button>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        Выйти из аккаунта
+                    </button>
+                    <button class="btn btn-danger" onclick="showDeleteModal()">
+                        Удалить аккаунт
+                    </button>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА - ИСТОРИЯ ТЕСТОВ -->
+            <div class="history-column">
+                <h2>История тестов</h2>
+                <div id="test-history" class="test-history-list">
+                    <p class="empty-msg">Вы еще не прошли ни одного теста</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Удаление аккаунта</h2>
+            </div>
+            <div class="modal-body">
+                <p>Это действие необратимо. Введите пароль для подтверждения.</p>
+                <div class="form-group">
+                    <input type="password" id="deletePassword" placeholder="Ваш пароль" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-cancel" onclick="hideDeleteModal()">Отмена</button>
+                <button class="btn-modal btn-confirm" onclick="deleteAccount()">Удалить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../scripts/profile.js"></script>
+</body>
+</html>
